@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Coordinator - GUI Demo</title>
+    <link rel="stylesheet" href="src/gui/renderer/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional styles for demo */
+        .demo-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .demo-data {
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid #ffc107;
+            border-radius: 4px;
+            padding: 12px;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-banner">
+        🎭 GUI Demo Mode - This showcases the interface design without backend functionality
+    </div>
+    
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1><i class="fas fa-robot"></i> AI Agent Coordinator</h1>
+                <div class="status-indicator">
+                    <div id="status-dot" class="status-dot connected"></div>
+                    <span id="status-text">Demo Mode</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="stats-display">
+                    <div class="stat-item">
+                        <span class="stat-label">Agents:</span>
+                        <span id="agent-count">3/5</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Functions:</span>
+                        <span id="function-count">7</span>
+                    </div>
+                </div>
+                <button id="mcp-server-btn" class="btn btn-primary">
+                    <i class="fas fa-server"></i> Start MCP Server
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="dashboard">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </button>
+            <button class="nav-tab" data-tab="create-agent">
+                <i class="fas fa-plus"></i> Create Agent
+            </button>
+            <button class="nav-tab" data-tab="agents">
+                <i class="fas fa-robots"></i> Manage Agents
+            </button>
+            <button class="nav-tab" data-tab="monitor">
+                <i class="fas fa-chart-line"></i> Monitor
+            </button>
+            <button class="nav-tab" data-tab="settings">
+                <i class="fas fa-cog"></i> Settings
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="demo-data">
+                    <strong>Demo Data:</strong> This dashboard shows sample data to demonstrate the interface. 
+                    In the full application, this data comes from the backend agent system.
+                </div>
+                
+                <div class="dashboard-grid">
+                    <!-- Quick Stats Cards -->
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>3</h3>
+                                <p>Active Agents</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>7</h3>
+                                <p>Total Functions</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-memory"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>12</h3>
+                                <p>Memory Items</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>45m</h3>
+                                <p>System Uptime</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="action-btn">
+                                <i class="fas fa-download"></i>
+                                <span>Load Example Agents</span>
+                            </button>
+                            <button class="action-btn" onclick="switchTab('create-agent')">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>Create New Agent</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-file-export"></i>
+                                <span>Export Configuration</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-file-import"></i>
+                                <span>Import Configuration</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-log">
+                            <div class="activity-item">
+                                <div>Calculator agent executed function: add(15, 25)</div>
+                                <div class="activity-time">2:34 PM</div>
+                            </div>
+                            <div class="activity-item">
+                                <div>TextProcessor agent created successfully</div>
+                                <div class="activity-time">2:30 PM</div>
+                            </div>
+                            <div class="activity-item">
+                                <div>Message sent from Calculator to DataValidator</div>
+                                <div class="activity-time">2:25 PM</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Agents Preview -->
+                    <div class="agents-preview">
+                        <h3>Active Agents</h3>
+                        <div class="agents-grid">
+                            <div class="agent-card">
+                                <div class="agent-header">
+                                    <div class="agent-name">Calculator</div>
+                                    <div class="agent-status running">running</div>
+                                </div>
+                                <div class="agent-info">A mathematical computation agent with add and multiply functions</div>
+                                <div class="agent-stats">
+                                    <span>Functions: 2</span>
+                                    <span>Memory: 3</span>
+                                </div>
+                            </div>
+                            <div class="agent-card">
+                                <div class="agent-header">
+                                    <div class="agent-name">TextProcessor</div>
+                                    <div class="agent-status idle">idle</div>
+                                </div>
+                                <div class="agent-info">Text analysis and manipulation agent with advanced NLP capabilities</div>
+                                <div class="agent-stats">
+                                    <span>Functions: 3</span>
+                                    <span>Memory: 5</span>
+                                </div>
+                            </div>
+                            <div class="agent-card">
+                                <div class="agent-header">
+                                    <div class="agent-name">DataValidator</div>
+                                    <div class="agent-status running">running</div>
+                                </div>
+                                <div class="agent-info">Data validation and format checking with email and number validation</div>
+                                <div class="agent-stats">
+                                    <span>Functions: 2</span>
+                                    <span>Memory: 4</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Create Agent Tab -->
+            <div id="create-agent" class="tab-content">
+                <div class="demo-data">
+                    <strong>Create Agent Form:</strong> This form allows you to create new agents with custom functions. 
+                    In demo mode, the form is functional but won't actually create agents.
+                </div>
+                
+                <div class="create-agent-form">
+                    <h2><i class="fas fa-plus"></i> Create New Agent</h2>
+                    
+                    <div class="form-section">
+                        <h3>Basic Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="agent-name">Agent Name *</label>
+                                <input type="text" id="agent-name" placeholder="Enter agent name" value="MyAgent">
+                            </div>
+                            <div class="form-group">
+                                <label for="agent-description">Description</label>
+                                <input type="text" id="agent-description" placeholder="Describe what this agent does" value="A custom agent for demo purposes">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="agent-capabilities">Capabilities</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" value="data-processing" checked> Data Processing</label>
+                                <label><input type="checkbox" value="api-integration"> API Integration</label>
+                                <label><input type="checkbox" value="calculations" checked> Calculations</label>
+                                <label><input type="checkbox" value="text-analysis"> Text Analysis</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Functions <span class="function-count">2 functions</span></h3>
+                        <div class="functions-container">
+                            <div class="function-item">
+                                <div class="function-info">
+                                    <div class="function-name">calculate</div>
+                                    <div class="function-description">Perform basic calculations</div>
+                                </div>
+                                <div class="function-actions">
+                                    <button class="btn btn-outline btn-small">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-danger btn-small">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="function-item">
+                                <div class="function-info">
+                                    <div class="function-name">greet</div>
+                                    <div class="function-description">Greet users with custom messages</div>
+                                </div>
+                                <div class="function-actions">
+                                    <button class="btn btn-outline btn-small">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-danger btn-small">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline" onclick="alert('Demo: Add Function dialog would open here')">
+                            <i class="fas fa-plus"></i> Add Function
+                        </button>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="alert('Demo: Preview would show agent configuration')">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                        <button type="submit" class="btn btn-primary" onclick="alert('Demo: Agent would be created and added to the system')">
+                            <i class="fas fa-plus"></i> Create Agent
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other tabs with demo content -->
+            <div id="agents" class="tab-content">
+                <div class="demo-data">
+                    <strong>Agent Management:</strong> Here you can view, edit, execute functions, and manage all your agents.
+                </div>
+                <div class="agents-management">
+                    <div class="section-header">
+                        <h2><i class="fas fa-robots"></i> Manage Agents</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-sync"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="agents-management-grid">
+                        <div class="agent-management-card">
+                            <div class="agent-card-header">
+                                <div class="agent-header">
+                                    <div class="agent-name">Calculator</div>
+                                    <div class="agent-status running">running</div>
+                                </div>
+                            </div>
+                            <div class="agent-card-body">
+                                <div class="agent-info">Mathematical computation agent</div>
+                                <div class="agent-stats">
+                                    <span><strong>Functions:</strong> 2</span>
+                                    <span><strong>Memory Items:</strong> 3</span>
+                                    <span><strong>Created:</strong> Today</span>
+                                </div>
+                            </div>
+                            <div class="agent-card-actions">
+                                <button class="btn btn-outline btn-small" onclick="alert('Demo: Show agent details')">
+                                    <i class="fas fa-eye"></i> Details
+                                </button>
+                                <button class="btn btn-outline btn-small" onclick="alert('Demo: Execute function dialog')">
+                                    <i class="fas fa-play"></i> Execute
+                                </button>
+                                <button class="btn btn-outline btn-small" onclick="alert('Demo: Send message dialog')">
+                                    <i class="fas fa-envelope"></i> Message
+                                </button>
+                                <button class="btn btn-danger btn-small" onclick="confirm('Remove this agent?') && alert('Demo: Agent removed')">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="monitor" class="tab-content">
+                <div class="demo-data">
+                    <strong>System Monitor:</strong> Real-time monitoring of agent activity, function calls, and system performance.
+                </div>
+                <div class="monitoring">
+                    <div class="section-header">
+                        <h2><i class="fas fa-chart-line"></i> System Monitor</h2>
+                    </div>
+
+                    <div class="monitor-stats">
+                        <div class="monitor-card">
+                            <h4>Function Calls</h4>
+                            <div class="metric">47</div>
+                        </div>
+                        <div class="monitor-card">
+                            <h4>Messages Sent</h4>
+                            <div class="metric">23</div>
+                        </div>
+                        <div class="monitor-card">
+                            <h4>Errors</h4>
+                            <div class="metric">0</div>
+                        </div>
+                        <div class="monitor-card">
+                            <h4>Avg Response Time</h4>
+                            <div class="metric">12ms</div>
+                        </div>
+                    </div>
+
+                    <div class="activity-monitor">
+                        <h3>Live Activity Feed</h3>
+                        <div class="live-activity-log">
+                            <div class="activity-item">
+                                <div>Calculator.add executed successfully - Result: 40</div>
+                                <div class="activity-time">2:45:23 PM</div>
+                            </div>
+                            <div class="activity-item">
+                                <div>TextProcessor.analyze started with text input</div>
+                                <div class="activity-time">2:45:20 PM</div>
+                            </div>
+                            <div class="activity-item">
+                                <div>Inter-agent message: Calculator → DataValidator</div>
+                                <div class="activity-time">2:45:18 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="settings" class="tab-content">
+                <div class="demo-data">
+                    <strong>Settings:</strong> Configure system preferences, display options, and data management.
+                </div>
+                <div class="settings">
+                    <h2><i class="fas fa-cog"></i> Settings</h2>
+                    
+                    <div class="settings-sections">
+                        <div class="settings-section">
+                            <h3>System Settings</h3>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" checked> Auto-save agent configurations
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox"> Enable verbose logging
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3>Display Settings</h3>
+                            <div class="setting-item">
+                                <label for="theme-select">Theme:</label>
+                                <select>
+                                    <option value="light" selected>Light</option>
+                                    <option value="dark">Dark</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container for demo -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script>
+        // Simple demo JavaScript
+        function switchTab(tabName) {
+            // Update navigation
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.tab === tabName);
+            });
+
+            // Update content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.toggle('active', content.id === tabName);
+            });
+        }
+
+        // Tab navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+        });
+
+        // MCP Server button demo
+        document.getElementById('mcp-server-btn').addEventListener('click', function() {
+            const btn = this;
+            if (btn.textContent.includes('Start')) {
+                btn.innerHTML = '<i class="fas fa-stop"></i> Stop MCP Server';
+                btn.className = 'btn btn-danger';
+                showToast('Success', 'MCP Server started (demo)', 'success');
+            } else {
+                btn.innerHTML = '<i class="fas fa-server"></i> Start MCP Server';
+                btn.className = 'btn btn-primary';
+                showToast('Success', 'MCP Server stopped (demo)', 'success');
+            }
+        });
+
+        // Toast notification function
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const iconMap = {
+                success: 'fas fa-check-circle',
+                error: 'fas fa-exclamation-circle',
+                warning: 'fas fa-exclamation-triangle',
+                info: 'fas fa-info-circle'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="toast-icon ${iconMap[type]}"></i>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+                <button class="toast-close">&times;</button>
+            `;
+
+            container.appendChild(toast);
+
+            toast.querySelector('.toast-close').addEventListener('click', () => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            });
+
+            setTimeout(() => toast.classList.add('show'), 100);
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Show welcome message
+        setTimeout(() => {
+            showToast('Welcome', 'GUI Demo loaded successfully! Click around to explore the interface.', 'info');
+        }, 1000);
+    </script>
+</body>
+</html>
